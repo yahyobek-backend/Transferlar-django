@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+      <div class="nav">
+          <h2>– TRANSFER RECORDS –</h2>
+          <table class="content-nav">
+            <thead>
+              <tr>
+                <td>№</td>
+                <td>player</td>
+                <td>from</td>
+                <td>to</td>
+                <td>
+                  transfer fee, <br />
+                  mill. euro
+                </td>
+                <td>
+                  season
+                </td>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      <div class="latest-transfers">
+        
+        <table class="top-players" style="margin-top: 80px;">
+           {% for transfer in transfers %}
+                <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ transfer.player.name }}</td>
+            <td>{{ transfer.old_club }}</td>
+            <td>{{ transfer.new_club }}</td>
+            <td>{{ transfer.price }}</td>
+            <td>{{ transfer.season.name }}</td>
+          </tr>
+            {% endfor %}
+        </table>
+        <hr>
+        <p>Bu barcha davrlarning eng qimmat transferlari ro'yxati. Minimal transfer qiymati 50 million yevro.</p>
+      </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="nav">
+        <h2>– PLAYERS –</h2>
+        <table class="content-nav">
+            <thead>
+              <tr>
+                <td>№</td>
+                <td>player</td>
+                <td>club</td>
+                <td>transfer value, <br> mill. euro</td>
+              </tr>
+            </thead>
+          </table>
+    </div>
+    <div class="content">
+        <table class="players">
+           {% for player in players %}
+            <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.club.name }}</td>
+            <td>{{ player.price }}</td>
+          </tr>
+            {% endfor %}
+          </table>
+        <p><b>Futbolchining transfer qiymati klub uchun amaldagi mehnat shartnomasini bekor qilish imkonini beruvchi kompensatsiya qiymatidir. Bu yerda ko'rsatilgan qiymat har bir futbolchi uchun biz tomonidan tahlil qilingan futbolchining qiymatining bashoratidir.</b></p>
+      </div>
+{% endblock %}
+
+

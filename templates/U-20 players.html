@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+      <div class="nav">
+          <h2>– U-20 PLAYERS –</h2>
+          <table class="content-nav">
+            <thead>
+              <tr>
+                <td>№</td>
+                <td>player</td>
+                <td>age</td>
+                <td>
+                  club <br />
+                  mill. euro
+                </td>
+                <td>
+                  transfer value, <br />
+                  mill. euro
+                </td>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      <div class="content">
+        <table class="players">
+            {% for player in players %}
+                <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.birth_date }}</td>
+            <td>{{  player.club}}</td>
+            <td>{{ player.price }}</td>
+          </tr>
+            {% endfor %}
+        </table>
+        <p>
+            <b>20 yoshdan kichik bo'lgan futbolchilar ma'lumotlari.</b>
+        </p>
+      </div>
+{% endblock %}
+
+
+
